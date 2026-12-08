@@ -7,7 +7,9 @@ import rename from 'gulp-rename';
 import terser from 'gulp-terser';
 import ts from 'gulp-typescript';
 import { browserslistToTargets, transform } from 'lightningcss';
+import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { Transform } from 'node:stream';
+import { promisify } from 'node:util';
 import ordered from 'ordered-read-streams';
 
 const cssTargets = browserslistToTargets(browserslist());
@@ -218,12 +220,28 @@ gulp.task('update-translations:generate-pot', (cb) => {
 	);
 });
 
-gulp.task('update-translations:update-po', (cb) => {
-	exec(
-		'./vendor/bin/wp i18n update-po src/languages/crdm-modern.pot src/languages/',
-		(err) => {
-			cb(err);
-		}
+const withoutRevisionDate = (po) =>
+	po.replace(/^"PO-Revision-Date: .*"$/mu, '');
+
+// The `wp i18n update-po` command bumps PO-Revision-Date on every run, even when nothing else changed, which would make the CI translation check always fail. Restore the original date in that case. Remove once https://github.com/wp-cli/i18n-command/issues/529 is fixed.
+gulp.task('update-translations:update-po', async () => {
+	const dir = 'src/languages/';
+	const poFiles = (await readdir(dir))
+		.filter((file) => file.endsWith('.po'))
+		.map((file) => dir + file);
+	const before = await Promise.all(
+		poFiles.map(async (file) => readFile(file, 'utf8'))
+	);
+	await promisify(exec)(
+		`./vendor/bin/wp i18n update-po ${dir}crdm-modern.pot ${dir}`
+	);
+	await Promise.all(
+		poFiles.map(async (file, i) => {
+			const after = await readFile(file, 'utf8');
+			if (withoutRevisionDate(after) === withoutRevisionDate(before[i])) {
+				await writeFile(file, before[i]);
+			}
+		})
 	);
 });
 
