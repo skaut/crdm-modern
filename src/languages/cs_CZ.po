@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: \n"
 "Last-Translator: Marek Dědič <developer@dedic.eu>\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-08T17:29:33+00:00\n"
+"PO-Revision-Date: 2026-12-20T22:14:36+00:00\n"
 "POT-Creation-Date: \n"
 "Project-Id-Version: crdm-modern 1.1.1\n"
 "Report-Msgid-Bugs-To: https://github.com/skaut/crdm-modern/issues\n"
@@ -14,27 +14,27 @@ msgstr ""
 "X-Generator: WP-CLI 2.9.0\n"
 
 #. Theme Name of the theme
-#: css:2
+#: css/style.css:2
 msgid "CRDM - Modern"
 msgstr "CRDM - Modern"
 
 #. Theme URI of the theme
-#: css:3
+#: css/style.css:3
 msgid "https://github.com/skaut/crdm-modern"
 msgstr "https://github.com/skaut/crdm-modern"
 
 #. Description of the theme
-#: css:4
+#: css/style.css:4
 msgid "A modern WordPress theme made for children's organizations"
 msgstr "Moderní WordPressová šablona pro organizace dětí a mládeže"
 
 #. Author of the theme
-#: css:5
+#: css/style.css:5
 msgid "Junák - český skaut"
 msgstr "Junák - český skaut"
 
 #. Author URI of the theme
-#: css:6
+#: css/style.css:6
 msgid "https://github.com/skaut"
 msgstr "https://github.com/skaut"
 
