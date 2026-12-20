@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "70b37fad7ae348a42a4747b0fc52d715",
+    "content-hash": "ad81af2cfe786df20be6e0c313a71647",
     "packages": [],
     "packages-dev": [
         {
@@ -3714,16 +3714,16 @@
         },
         {
             "name": "wp-cli/i18n-command",
-            "version": "v3.1.0",
+            "version": "v3.1.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/wp-cli/i18n-command.git",
-                "reference": "3ec0f7ba6939953b4a2cbde248aa05a5f6d4ba2d"
+                "reference": "ad49736f508a7a8aeb6c4540d037af0b0f904d03"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/wp-cli/i18n-command/zipball/3ec0f7ba6939953b4a2cbde248aa05a5f6d4ba2d",
-                "reference": "3ec0f7ba6939953b4a2cbde248aa05a5f6d4ba2d",
+                "url": "https://api.github.com/repos/wp-cli/i18n-command/zipball/ad49736f508a7a8aeb6c4540d037af0b0f904d03",
+                "reference": "ad49736f508a7a8aeb6c4540d037af0b0f904d03",
                 "shasum": ""
             },
             "require": {
@@ -3779,9 +3779,9 @@
             "homepage": "https://github.com/wp-cli/i18n-command",
             "support": {
                 "issues": "https://github.com/wp-cli/i18n-command/issues",
-                "source": "https://github.com/wp-cli/i18n-command/tree/v3.1.0"
+                "source": "https://github.com/wp-cli/i18n-command/tree/v3.1.1"
             },
-            "time": "2026-11-26T14:40:46+00:00"
+            "time": "2026-12-16T12:08:31+00:00"
         },
         {
             "name": "wp-cli/mustangostang-spyc",
